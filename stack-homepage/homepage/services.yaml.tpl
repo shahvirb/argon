@@ -164,6 +164,16 @@
             key: op://Dev - Home Lab/Tautulli/homepage api key
 
 - System Monitoring:
+    - Beszel:
+        icon: beszel.png
+        href: http://argon:8090
+        description: Server Monitoring
+        widget:
+            type: beszel
+            url: http://argon.fdatxvault.win:8090
+            username: op://Dev - Home Lab/beszel argon/username
+            password: op://Dev - Home Lab/beszel argon/password
+            version: 2
     - Glances (mediaserver2):
         href: http://mediaserver2:61208
         widget:

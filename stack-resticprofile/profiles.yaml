@@ -40,8 +40,8 @@ paperless:
     exclude-caches: true
     one-file-system: true
     schedule-permission: system
-    # Excludes 4:00-5:00 AM maintenance window (all hours except 4)
-    schedule: "0..3,5..23:00,15,30,45"
+    # 3x daily at 00:00, 08:00, 16:00 (avoids 4:00-5:00 AM maintenance window)
+    schedule: "0,8,16:00"
     send-after:
       - method: GET
         url: http://argon.fdatxvault.win:3002/api/push/rT9gYCCQnp?status=up&msg=OK

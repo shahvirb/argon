@@ -27,3 +27,4 @@ stack-grafana/secrets-grafana.env
 stack-grafana/secrets-influxdb.env
 stack-vaultwarden/secrets-bitwarden.env
 stack-vikunja/secrets-db.env
+stack-beszel/secrets.env

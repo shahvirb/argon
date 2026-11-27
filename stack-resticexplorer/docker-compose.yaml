@@ -14,6 +14,7 @@ services:
       DB_NAME: resticexplorer
       DB_PORT: "5432"
       SPRING_PROFILES_ACTIVE: docker
+      RESTIC_TIMEOUT: "3600"
       TZ: "${TZ}"
     ports:
       - 8822:8080

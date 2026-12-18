@@ -11,15 +11,3 @@ services:
     volumes:
       - ${DOCKERDATADIR}/beszel:/beszel_data
 
-  beszel-agent:
-    container_name: beszel-agent
-    env_file:
-      - secrets.env
-    environment:
-      LISTEN: "45876"
-    image: henrygd/beszel-agent:latest
-    network_mode: host
-    restart: unless-stopped
-    volumes:
-      - ${DOCKERDATADIR}/beszel-agent:/var/lib/beszel-agent
-      - /var/run/docker.sock:/var/run/docker.sock:ro

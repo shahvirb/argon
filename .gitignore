@@ -7,7 +7,6 @@ stack-homepage/homepage/services.yaml
 stack-joplinserver/secrets-db.env
 stack-kestra/application.yaml
 stack-kestra/secrets.env
-stack-komodo/compose.env
 stack-loggifly/loggifly/config.yaml
 stack-openproject/.env
 stack-openwebui/app.env

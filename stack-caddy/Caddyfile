@@ -31,6 +31,18 @@
     }
 }
 
+lan.fdatxvault.win {
+	@internal remote_ip private_ranges
+	handle @internal {
+		reverse_proxy https://192.168.1.1 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+	respond 403
+}
+
 audio.fdatxvault.win {
 	encode gzip zstd
 	reverse_proxy mediaserver2:13378
@@ -54,15 +66,6 @@ joplinserver.fdatxvault.win {
 	reverse_proxy localhost:22300
 }
 
-# kw.fdatxvault.win {
-# 	reverse_proxy https://kasm.fdatxvault.win {
-# 		transport http {
-# 			# tls
-# 			tls_insecure_skip_verify
-# 		}
-# 	}
-# }
-
 nv.fdatxvault.win {
 	root * /srv/natalie-car-search
 	@root path /
@@ -70,19 +73,6 @@ nv.fdatxvault.win {
 	file_server
 }
 
-openproject.fdatxvault.win {
-	reverse_proxy localhost:8079 {
-	    # The following directives are needed to make the proxy forward explicitly the X-Forwarded-* headers. If unset,
-	    # Caddy will reset them. See: https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#defaults
-	    # This is needed, if you are using a reverse proxy in front of the compose stack and Caddy is NOT your first
-	    # point of contact.
-	    # When using Caddy is reachable as a first point of contact, it is highly recommended to configure the server's
-	    # global `trusted_proxies` directive. See: https://caddyserver.com/docs/caddyfile/options#trusted-proxies
-	
-	    header_up X-Forwarded-Proto {header.X-Forwarded-Proto}
-	    header_up X-Forwarded-For {header.X-Forwarded-For}
-	}
-}
 
 rs.fdatxvault.win {
 	import internal-only openmediavault:7777
@@ -122,4 +112,25 @@ whoami.fdatxvault.win {
 xc.fdatxvault.win {
 	# abort /output/m3u
 	reverse_proxy mediaserver2:9191
+}
+rustical.fdatxvault.win {
+	# CalDAV/CardDAV: public (app tokens only; DAV rejects the account password)
+	redir /.well-known/caldav /caldav 308
+	redir /.well-known/carddav /carddav 308
+	@dav path /caldav /caldav/* /caldav-compat /caldav-compat/* /carddav /carddav/*
+	handle @dav {
+		reverse_proxy localhost:47232
+	}
+
+	# Web UI, password login, Nextcloud login flow: LAN only
+	@internal remote_ip private_ranges
+	handle @internal {
+		reverse_proxy localhost:47232
+	}
+
+	respond 403
+}
+
+yuvomi.fdatxvault.win {
+    reverse_proxy 127.0.0.1:47233
 }

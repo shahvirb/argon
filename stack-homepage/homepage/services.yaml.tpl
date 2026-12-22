@@ -127,8 +127,16 @@
             url: http://mediaserver2.fdatxvault.win:8099
             username: op://Dev - Home Lab/qbittorrentvpn/username
             password: op://Dev - Home Lab/qbittorrentvpn/password
+    - Qui:
+        icon: qbittorrent.png
+        href: http://mediaserver2:7476
+        description: Alternate qBittorrent WebUI
 
 - Movies and TV Shows:
+    - Maintainerr:
+        icon: maintainerr.png
+        href: http://mediaserver2.fdatxvault.win:6246
+        description: Media Cleanup Automation
     - Plex:
         icon: plex.png
         href: http://mediaserver2:32400
@@ -174,22 +182,8 @@
             username: op://Dev - Home Lab/beszel argon/username
             password: op://Dev - Home Lab/beszel argon/password
             version: 2
-    - Glances (mediaserver2):
-        href: http://mediaserver2:61208
-        widget:
-          type: glances
-          url: http://mediaserver2.fdatxvault.win:61208
-          version: 4 # required only if running glances v4 or higher, defaults to 3
-          metric: info
-          diskUnits: bytes # optional, bytes (default) or bbytes. Only applies to disk
-          refreshInterval: 5000 # optional - in milliseconds, defaults to 1000 or more, depending on the metric
-          pointsLimit: 15 # optional, defaults to 15
 
 - Infrastructure Monitoring:
-    - Komodo:
-        icon: komodo.png
-        href: http://argon:9120/
-        description: Container Management Platform
     - Grafana:
         icon: grafana.png
         href: http://argon:3000
@@ -203,10 +197,6 @@
     - AdGuard Home:
         icon: adguard-home.png
         href: http://192.168.1.1:3000
-    - Change Detection:
-        icon: changedetection.png
-        href: http://argon:5000
-        description: Website Change Detection
     - Cronicle:
         icon: cronicle.png
         href: http://mediaserver2:3012
@@ -244,12 +234,6 @@
         icon: joplin.png
         href: https://joplinserver.fdatxvault.win
         description: Notes
-    - Kasm Workspaces:
-        icon: kasm.png
-        href: https://kw.fdatxvault.win
-    - OpenProject:
-        icon: openproject.png
-        href: https://openproject.fdatxvault.win
     - Tandoor Recipes:
         icon: tandoor-recipes.png
         href: https://recipes.fdatxvault.win
@@ -257,16 +241,15 @@
         icon: vikunja.png
         href: https://vikunja.fdatxvault.win
         description: To-do
+    - Yuvomi:
+        href: https://yuvomi.fdatxvault.win
+        description: Household planner
+    - RustiCal:
+        icon: radicale.png
+        href: https://rustical.fdatxvault.win/frontend
+        description: Calendars, tasks, contacts (CalDAV/CardDAV)
 
 - AI:
-    - Open Web UI:
-        icon: openai.png
-        href: http://argon:3001
-        description: ChatGPT UI with Ollama
-    - LiteLLM:
-        icon: mdi-brain
-        href: http://argon:4000
-        description: LLM Gateway
     - Codenomad (argon):
         icon: mdi-robot
         href: https://argon:9898
@@ -276,3 +259,7 @@
     - OpenCode Zen:
         icon: mdi-meditation
         href: http://opencode.ai/zen
+    - Hermes Agent:
+        icon: hermes-icon.png
+        href: http://radon:9119
+        description: Nous Research AI agent runtime
